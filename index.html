@@ -1,12 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><title>ARKA MESH</title></head>
-<body style="background:#0a0a0a;color:white;font-family:sans-serif;text-align:center;padding:40px">
+<body style="background:#0a0a0a;color:white;font-family:sans-serif;text-align:center;padding:30px">
 <h1>ARKA // MESH</h1>
 <p style="color:#00ff88">● POŁĄCZONY</p>
+
+<div id="lista" style="margin:20px 0">
 <p>Telefon: ONLINE</p>
 <p>Komputer: ONLINE</p>
 <p>Telewizor: OCZEKIWANIE</p>
-<p style="opacity:.6">To jest Twój Mesh - zwykła sieć do łączenia Twoich urządzeń.</p>
+</div>
+
+<input id="nazwa" placeholder="np. Telewizor salon" style="padding:12px;border-radius:10px;border:0;width:220px">
+<br><br>
+<button onclick="dodaj()" style="padding:12px 20px;border:0;border-radius:10px;background:#00ff88;font-weight:bold">+ DODAJ URZĄDZENIE</button>
+
+<script>
+function dodaj(){
+  let n = document.getElementById('nazwa').value;
+  if(!n) n = 'Nowe urządzenie';
+  let p = document.createElement('p');
+  p.textContent = n + ': ONLINE';
+  document.getElementById('lista').appendChild(p);
+  document.getElementById('nazwa').value = '';
+}
+</script>
+<p style="opacity:.5;margin-top:30px">Twój Mesh - łączysz swoje urządzenia.</p>
 </body>
 </html>
