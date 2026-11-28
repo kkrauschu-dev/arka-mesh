@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARKA 2.0 - DASHBOARD</title>
+<title>ARKA 2.0 v2 - DASHBOARD</title>
 <style>
 body{background:#07070a;color:#fff;font-family:sans-serif;margin:0;padding:14px;text-align:center}
 h1{margin:6px 0} .green{color:#00ff88} .gold{color:#ffd700}
@@ -13,10 +13,9 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:0;margin:8px 0;
 canvas{width:100%;background:#000;border-radius:10px}
 .small{opacity:.6;font-size:12px}
 </style></head><body>
-<h1>ARKA <span class="gold">2.0</span></h1>
+<h1>ARKA <span class="gold">2.0 v2</span></h1>
 <p><span class="green">● SYMULATOR AKTYWNY</span> | Krzysztof Krausch | FAITH SHIELD ACTIVE</p>
-<p class="small">To jest symulator / dashboard. Nie steruje prawdziwymi satelitami, reaktorami ani dronami. Uczy, analizuje i symuluje.</p>
-
+<p class="small">Symulator. Nie steruje prawdziwymi satelitami, reaktorami ani dronami.</p>
 <div class="tabs">
 <button onclick="show('edward',this)" class="on">EDWARD</button>
 <button onclick="show('bielik',this)">BIELIK</button>
@@ -25,50 +24,41 @@ canvas{width:100%;background:#000;border-radius:10px}
 <button onclick="show('genesis',this)">GENESIS</button>
 </div>
 
-<!-- EDWARD -->
 <div id="edward" class="card">
-<h2>EDWARD WARCHOCKI - Nauczyciel Pisma</h2>
+<h2>EDWARD WARCHOCKI v2 - 18 tematów</h2>
 <p>EDWARD WARCHOCKI AKTYWNY. System ARKA 2.0. Pytaj o Pismo.</p>
-<input id="eq" placeholder="np. strach, miłość, przebaczenie, pokój, siła, gniew">
+<input id="eq" placeholder="np. nadzieja, wiara, odwaga, zmęczenie, wdzięczność, zdrada">
 <button class="btn" onclick="edward()">ZAPYTAJ EDWARDA</button>
 <div id="eo" style="margin-top:12px"></div>
 </div>
 
-<!-- BIELIK -->
 <div id="bielik" class="card" style="display:none">
-<h2>BIELIK - Analiza Tekstów jak Palantir</h2>
-<p>Wklej tekst: news, notatka, wiadomość. Bielik znajdzie wzorzec + werset + krok pojednania.</p>
-<textarea id="bt" rows="4" placeholder="Wklej tu tekst do analizy..."></textarea>
+<h2>BIELIK v2 - 10 wzorców jak Palantir</h2>
+<textarea id="bt" rows="4" placeholder="Wklej tu tekst..."></textarea>
 <button class="btn" onclick="bielik()">BIELIK, ANALIZUJ</button>
 <div id="bo" style="margin-top:12px"></div>
 </div>
 
-<!-- PIORUN -->
 <div id="piorun" class="card" style="display:none">
 <h2>PIORUN - Symulator Satelitów</h2>
-<p>Symulacja. Kropki to symulowane satelity Piorun nad mapą. Nie są to prawdziwe Starlinki.</p>
 <canvas id="pc" width="600" height="280"></canvas><br><br>
 <button class="btn" onclick="startPiorun()">URUCHOM SYMULACJĘ PIORUN</button>
 <div id="po" style="margin-top:10px"></div>
 </div>
 
-<!-- ETER -->
 <div id="eter" class="card" style="display:none">
 <h2>ETER - Symulator Roju</h2>
-<p>Symulacja roju. 60 dronów w symulacji, które formują kształt Arki / Katedry.</p>
 <canvas id="ec" width="600" height="280"></canvas><br><br>
 <button class="btn" onclick="startEter()">URUCHOM RÓJ ETER</button>
 <div id="eoo" style="margin-top:10px"></div>
 </div>
 
-<!-- GENESIS -->
 <div id="genesis" class="card" style="display:none">
 <h2>GENESIS - Baza Wiedzy</h2>
-<p>Tylko informacje. To NIE jest bioreaktor i NIE produkuje leków. To baza wiedzy do nauki.</p>
-<input id="gq" placeholder="np. witamina D, sen, stres, woda">
+<p>Tylko informacje. Nie produkuje leków. Nie diagnozuje.</p>
+<input id="gq" placeholder="np. sen, stres, woda, witamina D">
 <button class="btn" onclick="genesis()">SZUKAJ W GENESIS</button>
 <div id="go" style="margin-top:12px"></div>
-<p class="small">Jeśli chodzi o zdrowie, zawsze konsultuj z lekarzem. ARKA nie diagnozuje ani nie przepisuje.</p>
 </div>
 
 <script>
@@ -79,39 +69,45 @@ const wersety={
 "strach":"Iz 41,10 - Nie lękaj się, bo Ja jestem z tobą. | Edward: Strach mówi 'jesteś sam'. Pismo mówi 'Nie jesteś'.",
 "przebaczenie":"Mt 6,14 - Jeśli przebaczycie ludziom, i wam przebaczy Ojciec. | Edward: Przebaczenie to uwolnienie siebie.",
 "pokój":"J 14,27 - Pokój mój daję wam. | Edward: Pokój od Niego nie zależy od okoliczności.",
-"siła":"Flp 4,13 - Wszystko mogę w Tym, który mnie umacnia. | Edward: To znaczy, że przez wszystko przejdziesz.",
+"siła":"Flp 4,13 - Wszystko mogę w Tym, który mnie umacnia.",
 "gniew":"Prz 15,1 - Łagodna odpowiedź uśmierza gniew. | Edward: Nie odpowiadaj ogniem na ogień.",
-"pieniądze":"1 Tm 6,10 - Korzeniem wszelkiego zła jest chciwość pieniędzy. | Edward: Pieniądze to narzędzie, nie pan.",
-"samotność":"Ps 23,4 - Choćbym chodził ciemną doliną, zła się nie ulęknę, bo Ty jesteś ze mną. | Edward: Samotność to uczucie, nie fakt."
+"pieniądze":"1 Tm 6,10 - Korzeniem wszelkiego zła jest chciwość pieniędzy.",
+"samotność":"Ps 23,4 - Choćbym chodził ciemną doliną, zła się nie ulęknę, bo Ty jesteś ze mną.",
+"wiara":"Hbr 11,1 - Wiara jest poręką tych dóbr, których się spodziewamy. | Edward: Wiara to krok, zanim zobaczysz.",
+"nadzieja":"Rz 15,13 - Bóg nadziei niech was napełni wszelką radością. | Edward: Nadzieja to nie 'może będzie dobrze'. To 'On jest'.",
+"cierpliwość":"Jk 5,7 - Bądźcie cierpliwi, bracia, aż do przyjścia Pana. | Edward: Cierpliwość to nie czekanie, to zaufanie w czekaniu.",
+"mądrość":"Jk 1,5 - Jeśli komu brak mądrości, niech prosi Boga. | Edward: Mądrość to nie wiedza, to decyzja.",
+"odwaga":"Joz 1,9 - Bądź mocny i mężny, nie bój się. | Edward: Odwaga to nie brak strachu, to działanie mimo strachu.",
+"rodzina":"Joz 24,15 - Ja i mój dom służyć będziemy Panu.",
+"praca":"Kol 3,23 - Wszystko co czynicie, z duszy czyńcie jak dla Pana.",
+"uzdrowienie":"Ps 147,3 - On leczy złamanych na duchu. | Edward: On leczy, nie zawsze od razu, ale zawsze.",
+"wdzięczność":"1 Tes 5,18 - Za wszystko dziękujcie. | Edward: Wdzięczność zmienia to co masz w to co wystarczy.",
+"nowy początek":"Iz 43,19 - Oto czynię rzecz nową. | Edward: Nowy początek to nie zapomnienie, to pójście dalej.",
+"zmęczenie":"Mt 11,28 - Przyjdźcie do Mnie wszyscy, którzy utrudzeni jesteście, a Ja was pokrzepię.",
+"zdrada":"Ps 55,13 - Bo gdyby mnie lżył nieprzyjaciel, zniósłbym to. | Edward: Zdrada boli najbardziej od bliskich. I to jest normalne, że boli."
 };
-function edward(){let q=document.getElementById('eq').value.toLowerCase();let k=Object.keys(wersety).find(x=>q.includes(x));document.getElementById('eo').innerHTML=k?wersety[k]+"<br><br><b>Zadanie ARKA:</b> Przeczytaj ten werset 3 razy dziś i zastosuj go raz.": "Edward: Nie mam tego jeszcze w bazie. Zapytaj o: miłość, strach, przebaczenie, pokój, siła, gniew, pieniądze, samotność."}
+function edward(){let q=document.getElementById('eq').value.toLowerCase();let k=Object.keys(wersety).find(x=>q.includes(x));document.getElementById('eo').innerHTML=k?wersety[k]+"<br><br><b>Zadanie ARKA:</b> Przeczytaj ten werset 3 razy dziś i zastosuj go raz.":"Edward: Zapytaj o: miłość, strach, przebaczenie, pokój, siła, gniew, pieniądze, samotność, wiara, nadzieja, cierpliwość, mądrość, odwaga, rodzina, praca, uzdrowienie, wdzięczność, nowy początek, zmęczenie, zdrada."}
 
 function bielik(){
 let t=document.getElementById('bt').value.toLowerCase();if(!t){document.getElementById('bo').innerHTML="Wklej najpierw tekst.";return}
-let wzorzec="nadzieja",werset=wersety["pokój"],krok="Zrób 1 mały krok pojednania dziś - napisz do jednej osoby spokojnie.";
+let wzorzec="nadzieja",werset=wersety["nadzieja"],krok="Zrób 1 mały krok pojednania dziś.";
 if(t.includes("strach")||t.includes("boję")||t.includes("lęk")){wzorzec="STRACH -> podział";werset=wersety["strach"];krok="Nazwij strach po imieniu. Nie działaj ze strachu dziś."}
-else if(t.includes("nienawid")||t.includes("wkur")||t.includes("złość")||t.includes("gniew")||t.includes("kurwa")){wzorzec="GNIEW -> eskalacja";werset=wersety["gniew"];krok="Nie odpowiadaj dziś w gniewie. Odpowiedz jutro, spokojnie."}
+else if(t.includes("nienawid")||t.includes("wkur")||t.includes("złość")||t.includes("gniew")){wzorzec="GNIEW -> eskalacja";werset=wersety["gniew"];krok="Nie odpowiadaj dziś w gniewie. Odpowiedz jutro, spokojnie."}
 else if(t.includes("sam")||t.includes("samotny")){wzorzec="SAMOTNOŚĆ -> izolacja";werset=wersety["samotność"];krok="Zadzwoń do jednej osoby. Nie pisz, zadzwoń."}
-else if(t.includes("przebacz")||t.includes("przepraszam")){wzorzec="PRZEBACZENIE -> pojednanie";werset=wersety["przebaczenie"];krok="Przebacz dziś jednej rzeczy, małej. Nie wszystkim naraz."}
-else if(t.includes("miłość")||t.includes("kocham")){wzorzec="MIŁOŚĆ -> budowanie";werset=wersety["miłość"];krok="Pokaż miłość czynem, nie słowem. Jedna konkretna pomoc."}
+else if(t.includes("przebacz")||t.includes("przepraszam")||t.includes("wybacz")){wzorzec="PRZEBACZENIE -> pojednanie";werset=wersety["przebaczenie"];krok="Przebacz dziś jednej małej rzeczy. Nie wszystkim naraz."}
+else if(t.includes("zdrad")||t.includes("oszuk")||t.includes("zawiódł")||t.includes("zawiodł")){wzorzec="ZDRADA / ZAWÓD -> utrata zaufania";werset=wersety["zdrada"];krok="Nie podejmuj dziś decyzji o zerwaniu. Daj sobie 24h na ciszę."}
+else if(t.includes("zmęcz")||t.includes("nie mam siły")||t.includes("padam")||t.includes("wypal")){wzorzec="ZMĘCZENIE -> wypalenie";werset=wersety["zmęczenie"];krok="Dziś nie naprawiasz świata. Śpisz, jesz, spacer 20 min."}
+else if(t.includes("dzięk")||t.includes("wdzięcz")){wzorzec="WDZIĘCZNOŚĆ -> budowanie";werset=wersety["wdzięczność"];krok="Napisz 3 rzeczy, za które dziś dziękujesz. Konkretne."}
+else if(t.includes("nadzie")||t.includes("będzie dobrze")||t.includes("wierzę")){wzorzec="NADZIEJA -> odbudowa";werset=wersety["nadzieja"];krok="Zrób dziś 1 mały krok w stronę nadziei. Jeden, nie dziesięć."}
+else if(t.includes("kocham")||t.includes("miłość")){wzorzec="MIŁOŚĆ -> budowanie";werset=wersety["miłość"];krok="Pokaż miłość czynem, nie słowem. Jedna konkretna pomoc."}
+else if(t.includes("pieniądze")||t.includes("kasa")||t.includes("dług")){wzorzec="PIENIĄDZE -> napięcie";werset=wersety["pieniądze"];krok="Spisz dziś 1 wydatek i 1 przychód. Tylko 1. Porządek zaczyna się od małego."}
 document.getElementById('bo').innerHTML="<b>BIELIK - WZORZEC:</b> "+wzorzec+"<br><br><b>PISMO:</b> "+werset+"<br><br><b>POJEDNANIE:</b> "+krok;
 }
-
-// PIORUN symulacja
 let sats=[];for(let i=0;i<24;i++)sats.push({x:Math.random()*600,y:Math.random()*280,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*1.5});
-function startPiorun(){let c=document.getElementById('pc'),ctx=c.getContext('2d');setInterval(()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,600,280);ctx.fillStyle='#00ff88';sats.forEach(s=>{s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>600)s.vx*=-1;if(s.y<0||s.y>280)s.vy*=-1;ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill()})},40);document.getElementById('po').innerHTML="PIORUN SYMULACJA: 24 satelity symulowane. Haga / Giza / Machu Picchu / Sedona - węzły aktywne w symulacji."}
-
-// ETER symulacja
-function startEter(){let c=document.getElementById('ec'),ctx=c.getContext('2d'),t=0;setInterval(()=>{t+=0.05;ctx.fillStyle='#000';ctx.fillRect(0,0,600,280);ctx.fillStyle='#ffd700';for(let i=0;i<60;i++){let a=i/60*Math.PI*2;let x=300+Math.cos(a+t)*120+Math.sin(t*2+i)*10;let y=140+Math.sin(a+t)*70;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill()}},40);document.getElementById('eoo').innerHTML="ETER RÓJ: 60 dronów w symulacji. Formacja: ARKA / Katedra. Synchronizacja symulowana."}
-
-// GENESIS
-const gen={
-"sen":"Sen 7-9h, ciemny pokój, bez telefonu 1h przed snem. To podstawa regeneracji.",
-"stres":"Stres: oddech 4-7-8, spacer 20 min, spisanie 3 rzeczy, które Cię martwią.",
-"woda":"Woda: ok. 30ml na kg masy ciała dziennie, więcej przy upale / wysiłku.",
-"witamina d":"Witamina D: w Polsce zimą często niski poziom. Badanie krwi + lekarz, nie diagnoza z aplikacji."
-};
-function genesis(){let q=document.getElementById('gq').value.toLowerCase();let k=Object.keys(gen).find(x=>q.includes(x));document.getElementById('go').innerHTML=k?gen[k]:"GENESIS: Nie mam tego w bazie. Zapytaj o: sen, stres, woda, witamina D. To tylko wiedza ogólna."}
+function startPiorun(){let c=document.getElementById('pc'),ctx=c.getContext('2d');setInterval(()=>{ctx.fillStyle='#000';ctx.fillRect(0,0,600,280);ctx.fillStyle='#00ff88';sats.forEach(s=>{s.x+=s.vx;s.y+=s.vy;if(s.x<0||s.x>600)s.vx*=-1;if(s.y<0||s.y>280)s.vy*=-1;ctx.beginPath();ctx.arc(s.x,s.y,3,0,7);ctx.fill()})},40);document.getElementById('po').innerHTML="PIORUN SYMULACJA: 24 satelity symulowane."}
+function startEter(){let c=document.getElementById('ec'),ctx=c.getContext('2d'),t=0;setInterval(()=>{t+=0.05;ctx.fillStyle='#000';ctx.fillRect(0,0,600,280);ctx.fillStyle='#ffd700';for(let i=0;i<60;i++){let a=i/60*Math.PI*2;let x=300+Math.cos(a+t)*120+Math.sin(t*2+i)*10;let y=140+Math.sin(a+t)*70;ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill()}},40);document.getElementById('eoo').innerHTML="ETER RÓJ: 60 dronów w symulacji."}
+const gen={"sen":"Sen 7-9h, ciemny pokój, bez telefonu 1h przed snem.","stres":"Stres: oddech 4-7-8, spacer 20 min, spisanie 3 rzeczy.","woda":"Woda: ok. 30ml na kg masy ciała dziennie.","witamina d":"Witamina D: badanie krwi + lekarz."};
+function genesis(){let q=document.getElementById('gq').value.toLowerCase();let k=Object.keys(gen).find(x=>q.includes(x));document.getElementById('go').innerHTML=k?gen[k]:"GENESIS: Zapytaj o: sen, stres, woda, witamina D."}
 </script>
-<p style="opacity:.5;margin-top:16px">ARKA 2.0 - Symulator - Krzysztof Krausch<br>1 Krl 19,12 - Po ogniu szmer łagodnego powiewu</p>
+<p style="opacity:.5;margin-top:16px">ARKA 2.0 v2 - Krzysztof Krausch<br>1 Krl 19,12 - Po ogniu szmer łagodnego powiewu</p>
 </body></html>
